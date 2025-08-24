@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Wash POS - Système de Caisse</title>
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Car Wash POS">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0Q0FGNTB8c3RvcC1vcGFjaXR5OjEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0NWEwNDl8c3RvcC1vcGFjaXR5OjEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0idXJsKCNhKSIgcng9IjI0Ii8+PHRleHQgeD0iOTYiIHk9IjEyMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjcwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+🚗</dGV4dD48L3N2Zz4=">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .selection-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .selection-card {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #e1e8ff;
+            transition: all 0.3s ease;
+        }
+
+        .selection-card:hover {
+            border-color: #4CAF50;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.15);
+        }
+
+        .selection-card h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+        }
+
+        .icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transition: width 0.3s, height 0.3s, top 0.3s, left 0.3s;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn:hover:before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .vehicle-btn {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+            color: white;
+        }
+
+        .vehicle-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+        }
+
+        .vehicle-btn.selected {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.5);
+        }
+
+        .service-btn {
+            background: linear-gradient(45deg, #FF9800, #F57C00);
+            color: white;
+        }
+
+        .service-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+        }
+
+        .service-btn.selected {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.5);
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .total-amount {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .print-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px 40px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .print-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .ticket-preview {
+            background: #f8f9ff;
+            border: 2px dashed #4CAF50;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-line;
+            display: none;
+        }
+
+        .clear-btn {
+            background: #ff4757;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .clear-btn:hover {
+            background: #ff3838;
+        }
+
+        @media (max-width: 768px) {
+            .selection-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .button-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .total-amount {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🚗 CAR WASH POS</h1>
+            <p>Système de Point de Vente</p>
+        </header>
+
+        <div class="main-content">
+            <div class="selection-grid">
+                <!-- Sélection véhicule -->
+                <div class="selection-card">
+                    <h3><span class="icon">🚗</span>Type de Véhicule</h3>
+                    <div class="button-grid">
+                        <button class="btn vehicle-btn" onclick="selectVehicle('voiture', this)">
+                            <div>🚗 Voiture</div>
+                        </button>
+                        <button class="btn vehicle-btn" onclick="selectVehicle('moto', this)">
+                            <div>🏍️ Moto</div>
+                        </button>
+                        <button class="btn vehicle-btn" onclick="selectVehicle('suv', this)">
+                            <div>🚙 SUV</div>
+                        </button>
+                        <button class="btn vehicle-btn" onclick="selectVehicle('camion', this)">
+                            <div>🚛 Camion</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sélection service -->
+                <div class="selection-card">
+                    <h3><span class="icon">🧽</span>Type de Lavage</h3>
+                    <div class="button-grid">
+                        <button class="btn service-btn" onclick="selectService('basic', 10, this)">
+                            <div>Lavage Basique</div>
+                            <small>10€</small>
+                        </button>
+                        <button class="btn service-btn" onclick="selectService('standard', 15, this)">
+                            <div>Lavage Standard</div>
+                            <small>15€</small>
+                        </button>
+                        <button class="btn service-btn" onclick="selectService('premium', 25, this)">
+                            <div>Lavage Premium</div>
+                            <small>25€</small>
+                        </button>
+                        <button class="btn service-btn" onclick="selectService('complete', 35, this)">
+                            <div>Lavage Complet</div>
+                            <small>35€</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Total -->
+            <div class="total-section">
+                <h2>💰 Total à Payer</h2>
+                <div class="total-amount" id="totalAmount">0€</div>
+                <div id="orderDetails">Sélectionnez un véhicule et un service</div>
+                
+                <button class="print-btn" id="printBtn" onclick="printTicket()" disabled>
+                    🖨️ IMPRIMER TICKET
+                </button>
+                <button class="clear-btn" onclick="clearOrder()">
+                    🗑️ Effacer
+                </button>
+            </div>
+
+            <!-- Aperçu du ticket -->
+            <div class="ticket-preview" id="ticketPreview"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentOrder = {
+            vehicle: null,
+            service: null,
+            basePrice: 0,
+            total: 0,
+            ticketNumber: null
+        };
+
+        // Multiplicateurs de prix par véhicule
+        const vehicleMultipliers = {
+            'voiture': 1,
+            'moto': 0.7,
+            'suv': 1.3,
+            'camion': 1.8
+        };
+
+        const vehicleNames = {
+            'voiture': '🚗 Voiture',
+            'moto': '🏍️ Moto', 
+            'suv': '🚙 SUV',
+            'camion': '🚛 Camion'
+        };
+
+        const serviceNames = {
+            'basic': 'Lavage Basique',
+            'standard': 'Lavage Standard',
+            'premium': 'Lavage Premium',
+            'complete': 'Lavage Complet'
+        };
+
+        function selectVehicle(vehicleType, button) {
+            // Retirer sélection précédente
+            document.querySelectorAll('.vehicle-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Sélectionner nouveau véhicule
+            button.classList.add('selected');
+            currentOrder.vehicle = vehicleType;
+            
+            calculateTotal();
+        }
+
+        function selectService(serviceType, basePrice, button) {
+            // Retirer sélection précédente
+            document.querySelectorAll('.service-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Sélectionner nouveau service
+            button.classList.add('selected');
+            currentOrder.service = serviceType;
+            currentOrder.basePrice = basePrice;
+            
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            if (currentOrder.vehicle && currentOrder.service) {
+                const multiplier = vehicleMultipliers[currentOrder.vehicle];
+                currentOrder.total = Math.round(currentOrder.basePrice * multiplier);
+                
+                document.getElementById('totalAmount').textContent = currentOrder.total + '€';
+                document.getElementById('orderDetails').textContent = 
+                    `${vehicleNames[currentOrder.vehicle]} - ${serviceNames[currentOrder.service]}`;
+                
+                document.getElementById('printBtn').disabled = false;
+                generateTicketPreview();
+            } else {
+                document.getElementById('totalAmount').textContent = '0€';
+                document.getElementById('orderDetails').textContent = 'Sélectionnez un véhicule et un service';
+                document.getElementById('printBtn').disabled = true;
+                document.getElementById('ticketPreview').style.display = 'none';
+            }
+        }
+
+        function generateTicketPreview() {
+            currentOrder.ticketNumber = 'CW' + Date.now().toString().slice(-6);
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('fr-FR');
+            const timeStr = now.toLocaleTimeString('fr-FR');
+            
+            const ticketContent = `
+=============================
+       🚗 CAR WASH POS
+=============================
+Ticket N°: ${currentOrder.ticketNumber}
+Date: ${dateStr}
+Heure: ${timeStr}
+=============================
+
+Véhicule: ${vehicleNames[currentOrder.vehicle]}
+Service: ${serviceNames[currentOrder.service]}
+
+Prix de base: ${currentOrder.basePrice}€
+Coefficient: x${vehicleMultipliers[currentOrder.vehicle]}
+
+-----------------------------
+TOTAL: ${currentOrder.total}€
+-----------------------------
+
+Merci de votre visite!
+Rendez-vous à la station de lavage
+avec ce ticket.
+
+=============================`;
+
+            document.getElementById('ticketPreview').textContent = ticketContent;
+            document.getElementById('ticketPreview').style.display = 'block';
+        }
+
+        function printTicket() {
+            if (!currentOrder.vehicle || !currentOrder.service) {
+                alert('Veuillez sélectionner un véhicule et un service');
+                return;
+            }
+
+            // Créer une nouvelle fenêtre pour l'impression
+            const printWindow = window.open('', '_blank');
+            
+            const ticketContent = document.getElementById('ticketPreview').textContent;
+            
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Ticket Car Wash - ${currentOrder.ticketNumber}</title>
+                    <style>
+                        body { 
+                            font-family: 'Courier New', monospace; 
+                            font-size: 12px; 
+                            margin: 0; 
+                            padding: 20px;
+                            white-space: pre-line;
+                        }
+                        @media print {
+                            body { margin: 0; padding: 10px; }
+                        }
+                    </style>
+                </head>
+                <body>${ticketContent}</body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            
+            // Attendre que le contenu soit chargé avant d'imprimer
+            setTimeout(() => {
+                printWindow.print();
+                printWindow.close();
+            }, 250);
+
+            // Sauvegarder la vente (simulation)
+            saveSale();
+            
+            // Afficher confirmation
+            alert(`✅ Ticket ${currentOrder.ticketNumber} imprimé!\nTotal: ${currentOrder.total}€`);
+            
+            // Réinitialiser pour la prochaine commande
+            setTimeout(() => {
+                clearOrder();
+            }, 1000);
+        }
+
+        function saveSale() {
+            // Simulation de sauvegarde des ventes
+            const sales = JSON.parse(localStorage.getItem('carwash_sales') || '[]');
+            sales.push({
+                ticketNumber: currentOrder.ticketNumber,
+                vehicle: currentOrder.vehicle,
+                service: currentOrder.service,
+                amount: currentOrder.total,
+                date: new Date().toISOString()
+            });
+            localStorage.setItem('carwash_sales', JSON.stringify(sales));
+        }
+
+        function clearOrder() {
+            currentOrder = {
+                vehicle: null,
+                service: null,
+                basePrice: 0,
+                total: 0,
+                ticketNumber: null
+            };
+            
+            document.querySelectorAll('.vehicle-btn, .service-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            calculateTotal();
+        }
+
+        // Raccourcis clavier pour utilisation rapide
+        document.addEventListener('keydown', function(e) {
+            // Échap pour effacer
+            if (e.key === 'Escape') {
+                clearOrder();
+            }
+            // Entrée pour imprimer
+            if (e.key === 'Enter' && !document.getElementById('printBtn').disabled) {
+                printTicket();
+            }
+        });
+
+        // PWA Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('data:application/javascript;base64,Y29uc3QgQ0FDSEVfTkFNRSA9ICdjYXJ3YXNoLXBvcy12MSc7CmNvbnN0IHVybHNUb0NhY2hlID0gWwogICcvJywKICAnL2luZGV4Lmh0bWwnCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCBmdW5jdGlvbihldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFX05BTUUpCiAgICAgIC50aGVuKGZ1bmN0aW9uKGNhY2hlKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZEFsbCh1cmxzVG9DYWNoZSk7CiAgICAgIH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgZnVuY3Rpb24oZXZlbnQpIHsKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KQogICAgICAudGhlbihmdW5jdGlvbihyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSkgewogICAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICAgIH0KICAgICAgICByZXR1cm4gZmV0Y2goZXZlbnQucmVxdWVzdCk7CiAgICAgIH0pCiAgKTsKfSk7').catch(function(error) {
+                    console.log('SW registration failed');
+                });
+            });
+        }
+
+        // Create manifest dynamically
+        const manifest = {
+            "name": "Car Wash POS",
+            "short_name": "CarWash POS",
+            "description": "Système de Point de Vente pour Car Wash",
+            "start_url": "/",
+            "display": "standalone",
+            "background_color": "#ffffff",
+            "theme_color": "#4CAF50",
+            "orientation": "portrait-primary",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0Q0FGNTB8c3RvcC1vcGFjaXR5OjEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0NWEwNDl8c3RvcC1vcGFjaXR5OjEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0idXJsKCNhKSIgcng9IjI0Ii8+PHRleHQgeD0iOTYiIHk9IjEyMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjcwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+🚗</dGV4dD48L3N2Zz4=",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                },
+                {
+                    "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0Q0FGNTB8c3RvcC1vcGFjaXR5OjEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0NWEwNDl8c3RvcC1vcGFjaXR5OjEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNhKSIgcng9IjY0Ii8+PHRleHQgeD0iMjU2IiB5PSIzMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn5qXPC90ZXh0Pjwvc3ZnPg==",
+                    "sizes": "512x512",
+                    "type": "image/svg+xml"
+                }
+            ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest-placeholder').href = manifestURL;
+    </script>
+</body>
+</html>
